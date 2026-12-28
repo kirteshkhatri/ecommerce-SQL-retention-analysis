@@ -1,0 +1,13 @@
+-- 1. Count how many orders are Completed, Refunded, or Cancelled
+SELECT
+    order_status,
+    COUNT(*) AS order_count
+FROM orders
+GROUP BY order_status;
+
+-- 2. Find any bad rows (0 or negative quantity, or weird discounts)
+SELECT *
+FROM order_items
+WHERE quantity <= 0
+   OR discount_pct < 0
+   OR discount_pct > 100;
