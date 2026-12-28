@@ -1,0 +1,5 @@
+# What We Learned & What To Do Next
+
+1. **Only count completed orders:** We ignored refunded (`1005`) and cancelled (`1010`) orders so our sales numbers stay accurate.
+2. **Sell coffee beans with coffee makers:** People who buy a coffee maker often come back to buy coffee beans. Sending a reminder email after a few weeks can increase repeat sales.
+3. **Watch discounts carefully:** Big discounts can bring first-time buyers, so the store should check if those buyers actually come back to buy at full price later.
