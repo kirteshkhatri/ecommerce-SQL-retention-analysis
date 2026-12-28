@@ -1,80 +1,23 @@
--- Create the 4 tables
-CREATE TABLE customers (
-    customer_id INT PRIMARY KEY,
-    signup_date DATE NOT NULL,
-    acquisition_channel VARCHAR(30) NOT NULL, -- How they found us
-    country VARCHAR(50) NOT NULL
-);
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
 
-CREATE TABLE products (
-    product_id INT PRIMARY KEY,
-    product_name VARCHAR(100) NOT NULL,
-    category VARCHAR(50) NOT NULL,
-    unit_price DECIMAL(10, 2) NOT NULL
-);
+# Code editors / IDEs
+.vscode/
+.idea/
+*.swp
 
-CREATE TABLE orders (
-    order_id INT PRIMARY KEY,
-    customer_id INT NOT NULL REFERENCES customers(customer_id),
-    order_date DATE NOT NULL,
-    order_status VARCHAR(20) NOT NULL -- Completed, Refunded, or Cancelled
-);
+# Local database files (if you test locally)
+*.db
+*.sqlite
+*.sqlite3
 
-CREATE TABLE order_items (
-    order_item_id INT PRIMARY KEY,
-    order_id INT NOT NULL REFERENCES orders(order_id),
-    product_id INT NOT NULL REFERENCES products(product_id),
-    quantity INT NOT NULL,
-    discount_pct DECIMAL(5, 2) DEFAULT 0.00 -- Discount in percent
-);
+# Environment variables & passwords (never upload these)
+.env
+*.secret
 
--- Add sample customers
-INSERT INTO customers VALUES
-(1, '2026-01-10', 'Organic', 'India'),
-(2, '2026-01-14', 'Paid Search', 'India'),
-(3, '2026-01-22', 'Social', 'United States'),
-(4, '2026-02-03', 'Referral', 'India'),
-(5, '2026-02-11', 'Paid Search', 'United Kingdom'),
-(6, '2026-02-19', 'Organic', 'India'),
-(7, '2026-03-02', 'Social', 'India'),
-(8, '2026-03-15', 'Referral', 'United States');
-
--- Add sample products
-INSERT INTO products VALUES
-(101, 'BrewPress Coffee Maker', 'Kitchen', 2499.00),
-(102, 'Roasted Arabica Beans (500g)', 'Pantry', 699.00),
-(103, 'Insulated Steel Tumbler', 'Drinkware', 899.00),
-(104, 'Pour-Over Kettle', 'Kitchen', 1899.00);
-
--- Add sample orders
-INSERT INTO orders VALUES
-(1001, 1, '2026-01-10', 'Completed'),
-(1002, 1, '2026-02-12', 'Completed'),
-(1003, 1, '2026-03-14', 'Completed'),
-(1004, 2, '2026-01-14', 'Completed'),
-(1005, 2, '2026-01-20', 'Refunded'),
-(1006, 3, '2026-01-22', 'Completed'),
-(1007, 4, '2026-02-03', 'Completed'),
-(1008, 4, '2026-03-05', 'Completed'),
-(1009, 5, '2026-02-11', 'Completed'),
-(1010, 6, '2026-02-19', 'Cancelled'),
-(1011, 7, '2026-03-02', 'Completed'),
-(1012, 8, '2026-03-15', 'Completed'),
-(1013, 8, '2026-03-28', 'Completed');
-
--- Add items inside each order
-INSERT INTO order_items VALUES
-(1, 1001, 101, 1, 10.00),
-(2, 1001, 102, 1, 0.00),
-(3, 1002, 102, 2, 5.00),
-(4, 1003, 102, 2, 0.00),
-(5, 1004, 103, 2, 15.00),
-(6, 1005, 103, 1, 15.00),
-(7, 1006, 104, 1, 20.00),
-(8, 1007, 101, 1, 0.00),
-(9, 1008, 102, 3, 10.00),
-(10, 1009, 103, 1, 0.00),
-(11, 1010, 104, 1, 0.00),
-(12, 1011, 102, 1, 25.00),
-(13, 1012, 101, 1, 5.00),
-(14, 1013, 102, 2, 0.00);
+# Temporary files & logs
+*.log
+*.tmp
+temp/
